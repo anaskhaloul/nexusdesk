@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101828"><meta name="description" content="NexusDesk campus service desk dashboard">
+  <title>NexusDesk — Campus service desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NexusDesk home"><span class="brand-mark">N<span>✳</span></span><span>Nexus<span class="brand-light">Desk</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <div class="campus-switch"><span class="campus-icon">N</span><span><b>Northstar Campus</b><small>Service operations</small></span><span class="chevron">⌄</span></div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-link" data-view="requests"><span class="nav-icon">▤</span>All requests<span id="navCount" class="nav-count">—</span></button>
+        <button class="nav-link" data-view="my-queue"><span class="nav-icon">◎</span>My queue</button>
+      </nav>
+      <div class="workspace-label queue-label">YOUR QUEUE <button aria-label="Add queue">＋</button></div>
+      <div class="queue-list"><button data-status="NEW"><i class="queue-dot dot-new"></i>Unassigned <span id="unassignedCount">0</span></button><button data-status="IN_PROGRESS"><i class="queue-dot dot-progress"></i>In progress</button><button data-status="WAITING"><i class="queue-dot dot-waiting"></i>Waiting on requester</button></div>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note"><div class="note-spark">✳</div><b>Every request, moving forward.</b><span>Clear ownership. Calm operations.</span></div>
+      <div class="profile"><div class="avatar avatar-user">AK</div><span><b>Anas Khaloul</b><small>Service coordinator</small></span><button class="profile-more" aria-label="Profile menu">···</button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="crumbTitle">Overview</strong></div><div class="top-actions"><div class="date-label"><span>◷</span><span id="todayLabel"></span></div><button class="icon-button" aria-label="Notifications">♧<i class="notification-dot"></i></button><div class="avatar avatar-user top-avatar">AK</div></div></header>
+      <section class="page-content">
+        <div class="page-heading"><div><div class="eyebrow"><span class="live-dot"></span>OPERATIONS SNAPSHOT</div><h1 id="pageTitle">Good morning, Anas <span class="wave">✳</span></h1><p id="pageSubtitle">Here's what's happening across your campus today.</p></div><button class="primary-button" id="newRequestButton"><span>＋</span> New request</button></div>
+        <section class="metrics" aria-label="Service desk metrics">
+          <article class="metric-card"><div class="metric-head"><span>Open requests</span><span class="metric-icon indigo">▤</span></div><div class="metric-value" id="metricOpen">—</div><div class="metric-foot"><span class="trend neutral">Active now</span><span>across campus</span></div><div class="sparkline indigo-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-head"><span>Need an owner</span><span class="metric-icon amber">◎</span></div><div class="metric-value" id="metricUnassigned">—</div><div class="metric-foot"><span class="trend amber-text">Attention needed</span><span>unassigned requests</span></div><div class="sparkline amber-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-head"><span>Past target</span><span class="metric-icon rose">◷</span></div><div class="metric-value" id="metricOverdue">—</div><div class="metric-foot"><span class="trend rose-text">SLA follow-up</span><span>open past due time</span></div><div class="sparkline rose-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card metric-highlight"><div class="metric-head"><span>Created today</span><span class="metric-icon mint">✳</span></div><div class="metric-value" id="metricToday">—</div><div class="metric-foot"><span class="trend mint-text">Fresh requests</span><span>since midnight</span></div><div class="sparkline mint-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        </section>
+        <section class="insight-banner"><div class="insight-symbol">✳</div><div><b id="insightTitle">Keep the queue moving</b><p id="insightText">A clear next step makes every request easier to resolve.</p></div><button id="viewQueueButton">View requests <span>→</span></button><div class="banner-orbit orbit-one"></div><div class="banner-orbit orbit-two"></div></section>
+        <section class="requests-panel" id="requestsPanel">
+          <div class="panel-heading"><div><h2 id="tableTitle">Recently updated</h2><p>Keep an eye on the latest campus activity.</p></div><button class="text-button" id="seeAllButton">View all requests <span>→</span></button></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search requests, people…" aria-label="Search requests"></label><div class="filter-wrap"><span>◉</span><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="NEW">New</option><option value="ASSIGNED">Assigned</option><option value="IN_PROGRESS">In progress</option><option value="WAITING">Waiting</option><option value="RESOLVED">Resolved</option><option value="CLOSED">Closed</option></select></div><div class="filter-wrap category-filter"><span>⌑</span><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option value="IT_SUPPORT">IT support</option><option value="FACILITIES">Facilities</option><option value="NETWORK">Network</option><option value="ACCESS">Access</option><option value="CLASSROOM">Classroom</option><option value="OTHER">Other</option></select></div><button class="toolbar-icon" id="refreshButton" aria-label="Refresh requests">↻</button></div>
+          <div class="table-wrap"><table><thead><tr><th>REQUEST</th><th>REQUESTER</th><th>STATUS</th><th>PRIORITY</th><th>OWNER</th><th>UPDATED</th><th></th></tr></thead><tbody id="ticketRows"><tr><td colspan="7" class="loading-cell">Connecting to the service desk…</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="resultsLabel">Loading requests…</span><span class="footer-live"><i class="live-dot"></i>Live workspace</span></div>
+        </section>
+        <footer class="page-footer"><span>Northstar Campus · Service operations</span><span>Built to keep good work moving <b>✳</b></span></footer>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

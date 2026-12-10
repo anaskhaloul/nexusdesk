@@ -1,0 +1,31 @@
+services:
+  database:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: nexusdesk
+      MYSQL_USER: nexusdesk
+      MYSQL_PASSWORD: nexusdesk-local
+      MYSQL_ROOT_PASSWORD: root-local-only
+    ports:
+      - "3307:3306"
+    volumes:
+      - nexusdesk-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-unexusdesk", "-pnexusdesk-local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build: .
+    environment:
+      DB_URL: jdbc:mysql://database:3306/nexusdesk?serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USER: nexusdesk
+      DB_PASSWORD: nexusdesk-local
+      APP_DEMO_SEED: "true"
+    ports:
+      - "8080:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+volumes:
+  nexusdesk-data:
