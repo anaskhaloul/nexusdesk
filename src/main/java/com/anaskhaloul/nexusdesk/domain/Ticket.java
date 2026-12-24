@@ -27,6 +27,8 @@ public class Ticket {
     private String requester;
     @Column(name = "requester_email", nullable = false, length = 180)
     private String requesterEmail;
+    @Column(name = "demo_sample", nullable = false)
+    private boolean demoSample;
     @Column(length = 90)
     private String assignee;
     @Column(name = "created_at", nullable = false)
@@ -44,7 +46,7 @@ public class Ticket {
 
     public Ticket(String ticketKey, String title, String description, TicketCategory category,
                   TicketPriority priority, String requester, String requesterEmail,
-                  String assignee, LocalDateTime createdAt) {
+                  String assignee, LocalDateTime createdAt, boolean demoSample) {
         this.ticketKey = ticketKey;
         this.title = title;
         this.description = description;
@@ -52,6 +54,7 @@ public class Ticket {
         this.priority = priority;
         this.requester = requester;
         this.requesterEmail = requesterEmail;
+        this.demoSample = demoSample;
         this.assignee = assignee;
         this.createdAt = createdAt;
         this.updatedAt = createdAt;
@@ -88,6 +91,7 @@ public class Ticket {
     public TicketStatus getStatus() { return status; }
     public String getRequester() { return requester; }
     public String getRequesterEmail() { return requesterEmail; }
+    public boolean isDemoSample() { return demoSample; }
     public String getAssignee() { return assignee; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }

@@ -33,14 +33,18 @@ public class TicketController {
     }
     @GetMapping("/staff/check") public Map<String, Boolean> staffCheck() { return Collections.singletonMap("authenticated", true); }
     @GetMapping("/dashboard") public DashboardView dashboard() {
-        DashboardView view = service.dashboard(); if (!isStaff()) view.recent.forEach(this::hideEmail); return view;
+        DashboardView view = isStaff() ? service.dashboard() : service.publicDemoDashboard();
+        if (!isStaff()) view.recent.forEach(this::hideEmail); return view;
     }
     @GetMapping("/tickets") public List<TicketView> list(@RequestParam(required = false) TicketStatus status, @RequestParam(required = false) String q) {
-        List<TicketView> result = service.search(status, q); if (!isStaff()) result.forEach(this::hideEmail); return result;
+        List<TicketView> result = isStaff() ? service.search(status, q) : service.publicDemoSearch(status, q);
+        if (!isStaff()) result.forEach(this::hideEmail); return result;
     }
     @GetMapping("/tickets/{id}") public TicketView get(@PathVariable Long id) { return service.get(id); }
     @PostMapping("/tickets") public TicketView create(@Valid @RequestBody CreateTicketRequest request) {
-        requireWritable(); if (!publicSubmissions) requireStaff(); TicketView result = service.create(request); hideEmail(result); return result;
+        requireWritable(); if (!publicSubmissions) requireStaff(); TicketView result = service.create(request);
+        if (!isStaff()) { hideEmail(result); result.title = null; result.priority = null; result.dueAt = null; }
+        return result;
     }
     @PatchMapping("/tickets/{id}/status") public TicketView status(@PathVariable Long id, @Valid @RequestBody UpdateStatusRequest request) { requireWritable(); return service.updateStatus(id, request); }
     @PatchMapping("/tickets/{id}/assignment") public TicketView assign(@PathVariable Long id, @Valid @RequestBody AssignRequest request) { requireWritable(); return service.assign(id, request); }
@@ -51,5 +55,8 @@ public class TicketController {
         return auth != null && auth.isAuthenticated() && !(auth instanceof AnonymousAuthenticationToken);
     }
     private void requireStaff() { if (!isStaff()) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Staff sign-in required."); }
-    private void hideEmail(TicketView view) { view.requesterEmail = null; view.description = null; }
+    private void hideEmail(TicketView view) {
+        view.requesterEmail = null; view.description = null;
+        view.activities = null;
+    }
 }

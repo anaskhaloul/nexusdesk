@@ -5,6 +5,7 @@ import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -21,6 +22,7 @@ public final class ApiModels {
     public static class UpdateStatusRequest { @NotNull public TicketStatus status; @NotBlank @Size(max = 90) public String actor; }
     public static class AssignRequest { @Size(max = 90) public String assignee; @NotBlank @Size(max = 90) public String actor; }
     public static class CommentRequest { @NotBlank @Size(max = 90) public String actor; @NotBlank @Size(max = 500) public String message; }
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class TicketView {
         public Long id; public String ticketKey; public String title; public String description;
         public TicketCategory category; public TicketPriority priority; public TicketStatus status;

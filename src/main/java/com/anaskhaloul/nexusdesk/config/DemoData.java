@@ -27,7 +27,7 @@ public class DemoData implements CommandLineRunner {
     }
     private void add(String key, String title, String description, TicketCategory category, TicketPriority priority, TicketStatus status,
                      String requester, String email, String assignee, LocalDateTime created, boolean resolved) {
-        Ticket ticket = new Ticket(key, title, description, category, priority, requester, email, assignee, created);
+        Ticket ticket = new Ticket(key, title, description, category, priority, requester, email, assignee, created, true);
         if (status == TicketStatus.IN_PROGRESS) ticket.transitionTo(TicketStatus.IN_PROGRESS);
         if (status == TicketStatus.WAITING) { ticket.transitionTo(TicketStatus.IN_PROGRESS); ticket.transitionTo(TicketStatus.WAITING); }
         if (status == TicketStatus.RESOLVED) { ticket.transitionTo(TicketStatus.IN_PROGRESS); ticket.transitionTo(TicketStatus.RESOLVED); }
