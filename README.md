@@ -144,3 +144,13 @@ src/main/java/.../repository   Spring Data persistence queries
 src/main/resources/db          Versioned Flyway schema
 src/main/resources/static      Responsive dashboard and browser client
 ```
+
+## Quality checks
+
+Unit tests cover ticket construction and SLA dates, assignment changes, allowed state transitions, and rejected state transitions. Run them with Java 8+ and Maven:
+
+```bash
+mvn --batch-mode verify
+```
+
+GitHub Actions runs the same verification for pushes and pull requests.
