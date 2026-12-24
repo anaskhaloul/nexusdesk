@@ -6,7 +6,7 @@
   <title>NexusDesk — Campus service desk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261222-deploy">
+  <link rel="stylesheet" href="/styles.css?v=20261224-interactive">
 </head>
 <body>
   <div class="app-shell">
@@ -26,7 +26,7 @@
       <div class="profile"><div class="avatar avatar-user">AK</div><span><b>Anas Khaloul</b><small>Service coordinator</small></span><button class="profile-more" aria-label="Profile menu">···</button></div>
     </aside>
     <main class="main-area">
-      <header class="topbar"><div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="crumbTitle">Overview</strong></div><div class="top-actions"><div class="date-label"><span>◷</span><span id="todayLabel"></span></div><button class="icon-button" aria-label="Notifications">♧<i class="notification-dot"></i></button><div class="avatar avatar-user top-avatar">AK</div></div></header>
+      <header class="topbar"><div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="crumbTitle">Overview</strong></div><div class="top-actions"><div class="date-label"><span>◷</span><span id="todayLabel"></span></div><button class="staff-auth-button" id="staffAuthButton" type="button">Staff sign in</button><button class="icon-button" aria-label="Notifications">♧<i class="notification-dot"></i></button><div class="avatar avatar-user top-avatar">AK</div></div></header>
       <section class="page-content">
         <div class="page-heading"><div><div class="eyebrow"><span class="live-dot"></span>OPERATIONS SNAPSHOT</div><h1 id="pageTitle">Good morning, Anas <span class="wave">✳</span></h1><p id="pageSubtitle">Here's what's happening across your campus today.</p></div><div class="heading-actions"><span id="demoBadge" class="demo-badge hidden">Read-only portfolio demo · sample data</span><button class="primary-button" id="newRequestButton"><span>＋</span> New request</button></div></div>
         <section class="metrics" aria-label="Service desk metrics">
@@ -48,6 +48,6 @@
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="modalRoot"></div>
-  <script src="/app.js?v=20261222-deploy" defer></script>
+  <script src="/app.js?v=20261224-interactive" defer></script>
 </body>
 </html>

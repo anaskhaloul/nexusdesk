@@ -22,6 +22,10 @@ services:
       DB_USER: nexusdesk
       DB_PASSWORD: nexusdesk-local
       APP_DEMO_SEED: "true"
+      APP_DEMO_READ_ONLY: "false"
+      APP_DEMO_PUBLIC_SUBMISSIONS: "true"
+      APP_STAFF_USERNAME: ${APP_STAFF_USERNAME:-anas}
+      APP_STAFF_PASSWORD: ${APP_STAFF_PASSWORD:-local-staff-password-change-me}
     ports:
       - "8080:8080"
     depends_on:

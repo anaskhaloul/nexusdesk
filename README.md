@@ -52,16 +52,18 @@ docker compose up --build
 
 The demo seed runs only when the ticket table is empty and `APP_DEMO_SEED=true` (the Compose default). For a persistent non-demo deployment, provide managed database credentials and set `APP_DEMO_SEED=false`.
 
-## Deploy a read-only portfolio demo
+## Deploy an interactive portfolio demo
 
 NexusDesk can be deployed from its root `Dockerfile` on a container host such as Railway. The repository includes `.env.example` with Railway variable references for a MySQL service named `mysql`.
 
 1. Create a Railway project from this GitHub repository and deploy the app using the root Dockerfile.
 2. Add a MySQL service named `mysql` to the same Railway project. Keep the database on Railway's private network.
-3. Import the variables from `.env.example` into the app service. Keep `APP_DEMO_SEED=true` and `APP_DEMO_READ_ONLY=true` for a portfolio demo.
+3. Import the variables from `.env.example` into the app service. Keep `APP_DEMO_SEED=true`, set `APP_DEMO_READ_ONLY=false`, and set `APP_DEMO_PUBLIC_SUBMISSIONS=true`.
 4. Generate a public domain for the app service. The first deployment runs the Flyway schema migrations and adds fictional sample requests to an empty database.
 
-Read-only mode hides request creation and editing controls in the browser and rejects write requests on the server. Use fictional sample data only; this demo does not include user accounts or authentication.
+Visitors can submit requests. Only signed-in staff can open descriptions and contact details, assign requests, change status or add timeline notes. Public list and dashboard responses omit requester email addresses. Add `APP_STAFF_USERNAME` and a strong `APP_STAFF_PASSWORD` as private Railway variables; never put the password in this repository or a screenshot. Staff credentials are held in browser memory only and are cleared when the page is reloaded. This portfolio setup uses one shared staff account, not individual user accounts.
+
+Request titles and names appear in the public demo list, so use fictional demonstration details and avoid sensitive information in submissions. For a real service desk, add per-user identity, access audit trails and a private requester portal before accepting real campus requests.
 
 ## REST API
 
