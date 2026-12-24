@@ -38,7 +38,12 @@ public class SecurityConfig {
             .antMatchers(HttpMethod.GET, "/api/tickets/*").authenticated()
             .antMatchers(HttpMethod.GET, "/api/**", "/", "/*.js", "/*.css", "/favicon.ico").permitAll()
             .anyRequest().authenticated()
-            .and().httpBasic()
+            .and().httpBasic().authenticationEntryPoint((request, response, exception) -> {
+                response.setStatus(401);
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+                response.getWriter().write("{\"error\":\"Staff sign-in required.\"}");
+            })
             .and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         return http.build();
     }
