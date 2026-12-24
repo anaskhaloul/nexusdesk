@@ -51,5 +51,5 @@ public class TicketController {
         return auth != null && auth.isAuthenticated() && !(auth instanceof AnonymousAuthenticationToken);
     }
     private void requireStaff() { if (!isStaff()) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Staff sign-in required."); }
-    private void hideEmail(TicketView view) { view.requesterEmail = null; }
+    private void hideEmail(TicketView view) { view.requesterEmail = null; view.description = null; }
 }
