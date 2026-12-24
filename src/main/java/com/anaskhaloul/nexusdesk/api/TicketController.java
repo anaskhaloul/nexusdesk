@@ -46,15 +46,27 @@ public class TicketController {
         if (!isStaff()) { hideEmail(result); result.title = null; result.priority = null; result.dueAt = null; }
         return result;
     }
-    @PatchMapping("/tickets/{id}/status") public TicketView status(@PathVariable Long id, @Valid @RequestBody UpdateStatusRequest request) { requireWritable(); return service.updateStatus(id, request); }
-    @PatchMapping("/tickets/{id}/assignment") public TicketView assign(@PathVariable Long id, @Valid @RequestBody AssignRequest request) { requireWritable(); return service.assign(id, request); }
-    @PostMapping("/tickets/{id}/activities") public TicketView comment(@PathVariable Long id, @Valid @RequestBody CommentRequest request) { requireWritable(); return service.comment(id, request); }
+    @PatchMapping("/tickets/{id}/status") public TicketView status(@PathVariable Long id, @Valid @RequestBody UpdateStatusRequest request) {
+        requireWritable(); request.actor = staffActor(); return service.updateStatus(id, request);
+    }
+    @PatchMapping("/tickets/{id}/assignment") public TicketView assign(@PathVariable Long id, @Valid @RequestBody AssignRequest request) {
+        requireWritable(); request.actor = staffActor(); return service.assign(id, request);
+    }
+    @PostMapping("/tickets/{id}/activities") public TicketView comment(@PathVariable Long id, @Valid @RequestBody CommentRequest request) {
+        requireWritable(); request.actor = staffActor(); return service.comment(id, request);
+    }
     private void requireWritable() { if (demoReadOnly) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "This public demo is read-only."); }
     private boolean isStaff() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         return auth != null && auth.isAuthenticated() && !(auth instanceof AnonymousAuthenticationToken);
     }
     private void requireStaff() { if (!isStaff()) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Staff sign-in required."); }
+    private String staffActor() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated() || auth instanceof AnonymousAuthenticationToken)
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Staff sign-in required.");
+        return auth.getName();
+    }
     private void hideEmail(TicketView view) {
         view.requesterEmail = null; view.description = null;
         view.activities = null;

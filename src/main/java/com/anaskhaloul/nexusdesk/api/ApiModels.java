@@ -19,9 +19,9 @@ public final class ApiModels {
         @NotBlank @Size(max = 90) public String requester;
         @NotBlank @Email @Size(max = 180) public String requesterEmail;
     }
-    public static class UpdateStatusRequest { @NotNull public TicketStatus status; @NotBlank @Size(max = 90) public String actor; }
-    public static class AssignRequest { @Size(max = 90) public String assignee; @NotBlank @Size(max = 90) public String actor; }
-    public static class CommentRequest { @NotBlank @Size(max = 90) public String actor; @NotBlank @Size(max = 500) public String message; }
+    public static class UpdateStatusRequest { @NotNull public TicketStatus status; @Size(max = 90) public String actor; }
+    public static class AssignRequest { @Size(max = 90) public String assignee; @Size(max = 90) public String actor; }
+    public static class CommentRequest { @Size(max = 90) public String actor; @NotBlank @Size(max = 500) public String message; }
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class TicketView {
         public Long id; public String ticketKey; public String title; public String description;
